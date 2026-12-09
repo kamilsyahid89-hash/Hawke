@@ -1,5 +1,7 @@
 # Hawke — Drone Pilot Logbook
 
+> This repo also contains **IPOE Workspace**, an offline intelligence preparation of the operational environment PWA, in [`ipoe/`](ipoe/README.md). It is served at `/ipoe/`.
+
 A drone pilot logbook that you can install on your phone (a PWA). It works fully offline, and everything stays on your device.
 
 ## Features

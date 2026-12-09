@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/drone-logbook-pwa-5ta33q]
+    branches: [main, claude/drone-logbook-pwa-5ta33q, claude/friendly-fermi-7uvkx8]
   workflow_dispatch:
 
 permissions:
