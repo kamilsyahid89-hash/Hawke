@@ -26,7 +26,7 @@ python3 -m http.server 8000
 A PWA has to be served over HTTPS. The included workflow deploys it to GitHub Pages:
 
 1. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. Merge to `main` (or run the *Deploy to GitHub Pages* workflow by hand).
+2. Push to `main` or the default branch, or run the *Deploy to GitHub Pages* workflow by hand.
 3. Open `https://<user>.github.io/<repo>/` on your phone:
    - **Android (Chrome):** menu → *Install app*, or use the *Install Hawke* button on the Pilot tab.
    - **iPhone (Safari):** Share → *Add to Home Screen*.
