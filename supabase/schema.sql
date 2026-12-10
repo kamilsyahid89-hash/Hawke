@@ -174,8 +174,22 @@ begin
   end loop;
 end $$;
 
+-- Signed-in users may use the tables (the policies above still limit which rows).
+-- Some Supabase projects don't grant this automatically, so do it explicitly.
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.drones, public.flights to authenticated;
+grant execute on function public.is_admin(), public.is_approved() to authenticated;
+
 -- Nobody who isn't signed in gets anything.
 revoke all on public.profiles, public.drones, public.flights from anon;
+
+-- Create profiles for anyone who registered before this script was run.
+insert into public.profiles (id, username)
+select id, lower(coalesce(raw_user_meta_data ->> 'username', split_part(email, '@', 1)))
+from auth.users
+where lower(coalesce(raw_user_meta_data ->> 'username', split_part(email, '@', 1))) ~ '^[a-z0-9][a-z0-9_.-]{2,29}$'
+on conflict do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Admin: one row per user with logbook totals

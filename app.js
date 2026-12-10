@@ -256,6 +256,8 @@
         session = null;
         toast('Please sign in again');
         route();
+      } else if (!db.profile) {
+        route(); // show the error on the "loading your account" screen
       }
     } finally {
       syncing = false;
@@ -396,17 +398,19 @@
     view.innerHTML = `
       <div class="auth-wrap">
         <img src="icons/icon.svg" alt="" width="72" height="72" class="auth-logo">
-        ${!p ? `<p class="muted" style="text-align:center">${navigator.onLine ? 'Loading your account…' : 'Connect to the internet to finish signing in.'}</p>`
+        ${!p ? (syncError && navigator.onLine
+            ? `<div class="alert alert-danger"><b>Couldn't load your account.</b><br>${esc(syncError)}</div><p class="muted">If you're the admin, check that <code>supabase/schema.sql</code> has been run in your Supabase project (see README).</p>`
+            : `<p class="muted" style="text-align:center">${navigator.onLine ? 'Loading your account…' : 'Connect to the internet to finish signing in.'}</p>`)
           : disabled ? `<div class="card"><h2 style="margin-top:0">Account disabled</h2><p>The account <b>@${esc(p.username)}</b> has been disabled by an admin. Contact your admin if you think this is a mistake.</p></div>`
           : `<div class="card"><h2 style="margin-top:0">Waiting for approval</h2><p>Your account <b>@${esc(p.username)}</b> has been created. An admin needs to approve it before you can start logging flights.</p><p class="muted" style="margin-bottom:0">This page will update once you're approved. You can also check again now.</p></div>`}
         <div class="actions">
           <button class="btn" id="signout-btn">Sign out</button>
-          ${p && !disabled ? '<button class="btn btn-primary" id="recheck-btn">Check again</button>' : ''}
+          ${!disabled ? '<button class="btn btn-primary" id="recheck-btn">Check again</button>' : ''}
         </div>
       </div>`;
     $('#signout-btn').onclick = signOut;
     const rc = $('#recheck-btn');
-    if (rc) rc.onclick = async () => { rc.disabled = true; await sync(); if (db && db.profile && db.profile.status !== 'approved') toast('Not approved yet'); route(); };
+    if (rc) rc.onclick = async () => { rc.disabled = true; await sync(); if (db && db.profile && db.profile.status !== 'approved') toast('Not approved yet'); else if (syncError) toast('Still not working — see the message'); route(); };
   }
 
   // ---------------------------------------------------------------------------
