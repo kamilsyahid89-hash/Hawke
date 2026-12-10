@@ -1,5 +1,5 @@
 /* Hawke service worker — caches the app shell so it works fully offline. */
-const CACHE = 'hawke-v3';
+const CACHE = 'hawke-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -968,6 +968,19 @@
             <button class="btn btn-sm btn-danger" id="signout">Sign out</button>
           </div>
         </div>
+        <button class="btn btn-sm btn-block" id="pw-toggle" style="margin-top:12px">Change password</button>
+        <form id="pw-form" hidden novalidate style="margin-top:12px">
+          <label><span>Current password</span><input type="password" name="current" autocomplete="current-password"></label>
+          <div class="spacer"></div>
+          <label><span>New password</span><input type="password" name="next" autocomplete="new-password" minlength="8"></label>
+          <p class="hint">At least 8 characters.</p>
+          <label><span>Confirm new password</span><input type="password" name="next2" autocomplete="new-password"></label>
+          <div id="pw-error" class="form-error" role="alert"></div>
+          <div class="actions" style="margin-top:12px">
+            <button type="button" class="btn" id="pw-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save password</button>
+          </div>
+        </form>
       </div>
 
       <form id="pilot-form" novalidate>
@@ -1015,6 +1028,31 @@
       renderSettings();
     };
     $('#signout').onclick = signOut;
+
+    const pwForm = $('#pw-form');
+    const togglePw = (show) => { pwForm.hidden = !show; $('#pw-toggle').hidden = show; if (show) pwForm.current.focus(); else pwForm.reset(); $('#pw-error').textContent = ''; };
+    $('#pw-toggle').onclick = () => togglePw(true);
+    $('#pw-cancel').onclick = () => togglePw(false);
+    pwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#pw-error');
+      err.textContent = '';
+      if (!navigator.onLine) { err.textContent = 'You need an internet connection to change your password.'; return; }
+      if (!pwForm.current.value) { err.textContent = 'Enter your current password.'; return; }
+      if (pwForm.next.value.length < 8) { err.textContent = 'New password must be at least 8 characters.'; return; }
+      if (pwForm.next.value !== pwForm.next2.value) { err.textContent = 'New passwords don\'t match.'; return; }
+      const btn = pwForm.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        await api.changePassword(pwForm.current.value, pwForm.next.value);
+        togglePw(false);
+        toast('Password changed');
+      } catch (ex) {
+        err.textContent = ex.message || 'Could not change password.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save password';
+      }
+    });
 
     $('#pilot-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1261,6 +1299,16 @@
           ${u.status !== 'approved' ? '<button class="btn btn-primary" data-patch=\'{"status":"approved"}\'>Approve</button>' : '<button class="btn btn-danger" data-patch=\'{"status":"disabled"}\'>Disable account</button>'}
           ${u.status === 'approved' ? (u.role === 'admin' ? '<button class="btn" data-patch=\'{"role":"pilot"}\'>Remove admin</button>' : '<button class="btn" data-patch=\'{"role":"admin"}\'>Make admin</button>') : ''}
         </div>`}
+        ${isSelf ? '' : `<button class="btn btn-block" id="reset-toggle" style="margin-top:10px">Reset password</button>
+        <form id="reset-form" hidden novalidate style="margin-top:12px">
+          <label><span>New password for @${esc(u.username)}</span></label>
+          <div class="input-with-btn"><input name="pw" aria-label="New password" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="8"><button type="button" class="btn" id="reset-gen">Generate</button></div>
+          <p class="hint">At least 8 characters. Give this password to the pilot; they can change it on their Pilot tab. They'll be signed out on their other devices.</p>
+          <div class="actions" style="margin-top:8px">
+            <button type="button" class="btn" id="reset-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Set password</button>
+          </div>
+        </form>`}
       </div>
 
       <div class="stats" style="margin-top:12px">
@@ -1280,6 +1328,30 @@
       $('#export-user').onclick = () => download(`hawke-${u.username}-flights-${todayISO()}.csv`, buildCSV(uFlights, uDrones), 'text/csv;charset=utf-8');
     }
 
+    const resetForm = $('#reset-form');
+    if (resetForm) {
+      const toggleReset = (show) => { resetForm.hidden = !show; $('#reset-toggle').hidden = show; if (!show) resetForm.reset(); else resetForm.pw.focus(); };
+      $('#reset-toggle').onclick = () => toggleReset(true);
+      $('#reset-cancel').onclick = () => toggleReset(false);
+      $('#reset-gen').onclick = () => { resetForm.pw.value = generatePassword(); };
+      resetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = resetForm.pw.value.trim();
+        if (pw.length < 8) return toast('Password must be at least 8 characters');
+        const btn = resetForm.querySelector('button[type=submit]');
+        btn.disabled = true; btn.textContent = 'Saving…';
+        try {
+          await api.admin.setPassword(u.id, pw);
+          toggleReset(false);
+          alert(`Password for @${u.username} is now:\n\n${pw}\n\nGive it to them so they can sign in.`);
+        } catch (ex) {
+          toast(ex.message);
+        } finally {
+          btn.disabled = false; btn.textContent = 'Set password';
+        }
+      });
+    }
+
     $$('[data-patch]').forEach((b) => {
       b.onclick = async () => {
         const patch = JSON.parse(b.dataset.patch);
@@ -1296,6 +1368,13 @@
         } catch (err) { b.disabled = false; toast(err.message); }
       };
     });
+  }
+
+  // Easy-to-read temporary password, e.g. "kite-river-4827".
+  function generatePassword() {
+    const words = ['kite', 'river', 'falcon', 'cloud', 'rotor', 'cedar', 'harbor', 'summit', 'meadow', 'pilot', 'comet', 'delta', 'ember', 'glider', 'lunar', 'maple', 'orbit', 'prairie', 'quartz', 'ridge', 'solar', 'tango', 'valley', 'willow', 'zephyr'];
+    const r = crypto.getRandomValues(new Uint32Array(3));
+    return `${words[r[0] % words.length]}-${words[r[1] % words.length]}-${String(1000 + (r[2] % 9000))}`;
   }
 
   function notFound() {

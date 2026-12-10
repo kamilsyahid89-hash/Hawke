@@ -13,6 +13,7 @@
     if (/database error saving new user/i.test(msg)) return 'That username is not allowed or already taken.';
     if (/email not confirmed/i.test(msg)) return 'This account is waiting for email confirmation. Ask your admin to turn off "Confirm email" in Supabase.';
     if (/failed to fetch|network|load failed/i.test(msg)) return 'Could not reach the server. Check your connection.';
+    if (/should be different from the old/i.test(msg)) return 'The new password must be different from your current one.';
     if (/rate limit/i.test(msg)) return 'Too many attempts. Please wait a minute and try again.';
     if (/row-level security|permission denied|42501/i.test(msg)) return 'You don\'t have permission to do that. Your account may not be approved yet.';
     return msg;
@@ -66,6 +67,15 @@
         await sb.auth.signOut({ scope: 'local' });
       },
 
+      // Checks the current password first, then sets the new one.
+      async changePassword(currentPassword, newPassword) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (!session) throw new Error('Not signed in');
+        const { error: authErr } = await sb.auth.signInWithPassword({ email: session.user.email, password: currentPassword });
+        if (authErr) throw new Error(/invalid login credentials/i.test(authErr.message) ? 'Your current password is wrong.' : friendlyError(authErr));
+        check(await sb.auth.updateUser({ password: newPassword }));
+      },
+
       async getProfile() {
         const { data: { user } } = await sb.auth.getUser();
         if (!user) throw new Error('Not signed in');
@@ -106,6 +116,9 @@
       admin: {
         async listUsers() {
           return check(await sb.rpc('admin_user_stats'));
+        },
+        async setPassword(id, newPassword) {
+          check(await sb.rpc('admin_set_password', { target: id, new_password: newPassword }));
         },
         async setUser(id, patch) {
           check(await sb.from('profiles').update(patch).eq('id', id));

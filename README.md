@@ -61,6 +61,12 @@ The workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages
    ```
 3. In the app, tap **Check again**. You'll now see the **Admin** tab, where you can approve everyone else.
 
+## Passwords
+
+- **Change your own password:** go to the **Pilot** tab and tap **Change password**. You'll need your current password.
+- **A pilot forgot their password:** an admin opens **Admin**, taps the pilot, then **Reset password**. Tap **Generate** for an easy temporary password (or type one), then **Set password** and give it to the pilot. They're signed out on their other devices and can change it from the Pilot tab.
+- Passwords are stored encrypted, so nobody can look up an existing password, only set a new one.
+
 ## Install on your phone
 
 - **Android (Chrome):** menu → *Install app*, or use the button on the **Pilot** tab.

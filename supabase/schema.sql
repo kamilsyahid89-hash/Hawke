@@ -224,6 +224,37 @@ $$;
 revoke execute on function public.admin_user_stats() from anon, public;
 grant execute on function public.admin_user_stats() to authenticated;
 
+-- ---------------------------------------------------------------------------
+-- Admin: set a new password for a pilot who forgot theirs.
+-- Also signs that pilot out of their other devices.
+-- ---------------------------------------------------------------------------
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.admin_set_password(target uuid, new_password text)
+returns void
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Only admins can do this' using errcode = '42501';
+  end if;
+  if new_password is null or length(new_password) < 8 then
+    raise exception 'Password must be at least 8 characters' using errcode = '22023';
+  end if;
+  update auth.users
+     set encrypted_password = extensions.crypt(new_password, extensions.gen_salt('bf')),
+         updated_at = now()
+   where id = target;
+  if not found then
+    raise exception 'User not found' using errcode = 'P0002';
+  end if;
+  delete from auth.sessions where user_id = target and target <> auth.uid();
+end;
+$$;
+
+revoke execute on function public.admin_set_password(uuid, text) from anon, public;
+grant execute on function public.admin_set_password(uuid, text) to authenticated;
+
 -- =============================================================================
 -- AFTER you register your own account in the app, make yourself admin by
 -- running this (replace the username):
@@ -231,3 +262,6 @@ grant execute on function public.admin_user_stats() to authenticated;
 --   update public.profiles set role = 'admin', status = 'approved'
 --   where username = 'your-username';
 -- =============================================================================
+
+-- Tell the Supabase API to pick up the new tables and functions straight away.
+notify pgrst, 'reload schema';
