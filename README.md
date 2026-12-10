@@ -1,5 +1,7 @@
 # Hawke — Drone Pilot Logbook
 
+> This repo also contains **IPOE Workspace**, an offline intelligence preparation of the operational environment PWA, in [`ipoe/`](ipoe/README.md). It is served at `/ipoe/`.
+
 A drone pilot logbook you install on your phone (a PWA). Pilots sign in with a username and password, and their logbooks are stored on a server ([Supabase](https://supabase.com)). Each phone also keeps a copy, so pilots can log flights with no signal. The phone uploads them automatically when it's back online.
 
 ## Features

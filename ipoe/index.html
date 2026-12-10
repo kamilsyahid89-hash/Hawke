@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IPOE Workspace</title>
+  <meta name="description" content="Intelligence Preparation of the Operational Environment: a four-step IPOE workspace that works offline.">
+  <meta name="theme-color" content="#0d130f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IPOE">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="IPOE home">
+      <img src="icons/icon.svg" alt="" width="28" height="28">
+      <span>IPOE</span>
+    </a>
+    <h1 id="page-title" class="page-title">Operations</h1>
+    <span id="offline-badge" class="badge badge-muted" hidden>Offline</span>
+  </header>
+
+  <div id="class-banner" class="class-banner" hidden></div>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-tab="ops">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Ops</span>
+    </a>
+    <a href="#/op/current" data-tab="steps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+      <span>Steps</span>
+    </a>
+    <a href="#/op/current/brief" data-tab="brief">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>
+      <span>Brief</span>
+    </a>
+    <a href="#/tools" data-tab="tools">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg>
+      <span>Tools</span>
+    </a>
+    <a href="#/guide" data-tab="guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>
+      <span>Guide</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="geo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

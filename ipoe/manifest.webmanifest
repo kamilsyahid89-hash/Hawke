@@ -1,0 +1,24 @@
+{
+  "name": "IPOE Workspace",
+  "short_name": "IPOE",
+  "description": "Intelligence Preparation of the Operational Environment: four-step IPOE workspace, brief generator and field tools. Works offline.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d130f",
+  "theme_color": "#0d130f",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Current operation", "short_name": "Steps", "url": "./#/op/current", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Brief", "short_name": "Brief", "url": "./#/op/current/brief", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tools", "short_name": "Tools", "url": "./#/tools", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
