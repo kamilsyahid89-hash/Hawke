@@ -1,5 +1,5 @@
 /* Hawke service worker — caches the app shell so it works fully offline. */
-const CACHE = 'hawke-v4';
+const CACHE = 'hawke-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' }) // always check for a newer version when online
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
