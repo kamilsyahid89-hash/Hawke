@@ -332,7 +332,7 @@
     const reg = authMode === 'register';
     view.innerHTML = `
       <div class="auth-wrap">
-        <img src="icons/icon.svg" alt="" width="72" height="72" class="auth-logo">
+        <img src="icons/logo.png" alt="Kompeni Bantuan crest" width="140" height="140" class="auth-logo">
         <h1 class="auth-title">Hawke</h1>
         <p class="muted auth-sub">Drone pilot logbook</p>
         <div class="segmented" role="tablist">
@@ -397,7 +397,7 @@
     setTitle(disabled ? 'Account disabled' : p ? 'Awaiting approval' : 'Loading');
     view.innerHTML = `
       <div class="auth-wrap">
-        <img src="icons/icon.svg" alt="" width="72" height="72" class="auth-logo">
+        <img src="icons/logo.png" alt="Kompeni Bantuan crest" width="140" height="140" class="auth-logo">
         ${!p ? (syncError && navigator.onLine
             ? `<div class="alert alert-danger"><b>Couldn't load your account.</b><br>${esc(syncError)}</div><p class="muted">If you're the admin, check that <code>supabase/schema.sql</code> has been run in your Supabase project (see README).</p>`
             : `<p class="muted" style="text-align:center">${navigator.onLine ? 'Loading your account…' : 'Connect to the internet to finish signing in.'}</p>`)
