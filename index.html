@@ -22,7 +22,7 @@
       <span>Hawke</span>
     </a>
     <h1 id="page-title" class="page-title">Dashboard</h1>
-    <span id="offline-badge" class="badge badge-muted" hidden>Offline</span>
+    <button type="button" id="sync-badge" class="badge sync-badge" hidden></button>
   </header>
 
   <main id="view" tabindex="-1"></main>
@@ -44,6 +44,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg>
       <span>Aircraft</span>
     </a>
+    <a href="#/admin" data-tab="admin" id="admin-tab" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Admin</span>
+    </a>
     <a href="#/settings" data-tab="settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
       <span>Pilot</span>
@@ -52,6 +56,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

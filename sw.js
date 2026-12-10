@@ -1,10 +1,13 @@
 /* Hawke service worker — caches the app shell so it works fully offline. */
-const CACHE = 'hawke-v1';
+const CACHE = 'hawke-v2';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './api.js',
+  './config.js',
+  './vendor/supabase.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',

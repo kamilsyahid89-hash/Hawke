@@ -184,3 +184,23 @@ input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; accent-color:
 
 .muted { color: var(--muted); }
 .spacer { height: 8px; }
+
+/* ---------- Sync badge ---------- */
+.sync-badge { margin-left: 8px; cursor: pointer; font: inherit; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.tabbar a[hidden] { display: none !important; }
+
+/* ---------- Signed-out screens ---------- */
+body.no-nav .tabbar, body.no-nav .fab { display: none; }
+body.no-nav main { padding-bottom: calc(var(--safe-b) + 32px); }
+.auth-wrap { max-width: 420px; margin: 0 auto; }
+.auth-logo { display: block; margin: 16px auto 8px; }
+.auth-title { text-align: center; margin: 0; font-size: 1.8rem; }
+.auth-sub { text-align: center; margin: 2px 0 20px; }
+.auth-card { max-width: 480px; margin: 24px auto; }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.segmented button { font: inherit; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 10px; cursor: pointer; }
+.segmented button[aria-selected="true"] { background: var(--surface-2); color: var(--text); }
+.form-error { color: var(--danger); font-size: .9rem; margin-top: 12px; min-height: 1em; }
+.form-error:empty { display: none; }
+code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+.list .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
